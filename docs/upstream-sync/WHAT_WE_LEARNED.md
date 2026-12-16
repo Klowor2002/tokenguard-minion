@@ -1,6 +1,6 @@
 # What We Learned — TokenGuard Minion
 
-Full write-up with reproductions: `SDK_FEEDBACK.md` in the source repo (https://github.com/Klowor2002/tokenguard-minion/blob/main/SDK_FEEDBACK.md). Headlines:
+Full write-up with reproductions: `SDK_FEEDBACK.md` in the source repo (https://github.com/Klowor2002/tokenguard-minion/blob/main/SDK_FEEDBACK.md). Lines 13–14 of that file predate the PR #1 arity fix; the approval bullet below supersedes them. Headlines:
 
 - The freshness verifier only sees dated evidence inside structured tool outputs — string results are invisible to it, and the refusal it produces names neither cause nor fix. Workaround: tools always return dicts.
 - The `task_update` entry envelope silently excludes weaker models; the failure surfaces two stages later as an `output_type` validation error, masking the real cause. Surfacing the `reason_code` would fix diagnosability.
