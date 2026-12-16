@@ -427,7 +427,9 @@ def make_approval_callback(mode: str) -> Callable[[str, dict[str, Any], str], bo
     mode: "yes" (approve, for scripted demos), "no" (deny), "ask" (prompt).
     """
 
-    def decide(tool_name: str, args: dict[str, Any], approval_id: str) -> bool:
+    # openminion 0.1.21's runtime invokes the callback with a fourth
+    # policy-facts argument; accept and ignore it.
+    def decide(tool_name: str, args: dict[str, Any], approval_id: str, *rest: Any) -> bool:
         if tool_name != "save_brief":
             print(f"[approval] denying unexpected tool {tool_name}")
             return False
