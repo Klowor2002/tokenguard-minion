@@ -10,8 +10,10 @@ Pipeline (three OpenMinion stages, one workflow):
 2. **brief-writer** — a bounded ``subagent()`` that turns the structured
    report into a plain-language Markdown brief.
 3. **publisher** — an ``Agent`` whose only tool is the dangerous
-   ``save_brief`` write, forced and routed through an ``approval_callback``:
-   nothing is written to disk unless the operator approves.
+   ``save_brief`` write, listed in ``forced_tools`` (advisory) and routed
+   through an ``approval_callback``: the brief file is not written without
+   an operator approval decision (report/diagnostics and the ``state/``
+   verdict memory are still written as run artifacts).
 
 Every stage's run id / session / stats are collected into a diagnostics
 record so a run can be inspected after the fact.
