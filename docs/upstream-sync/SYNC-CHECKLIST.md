@@ -6,9 +6,12 @@
 
 - Sync **from** this source repo on the stacked branch carrying PR #1
   (`fix/approval-callback-sdk-contract`, head `dcd8ddd55378b8c43b802bcc5663bfa7bec172ed`)
-  plus this docs pack — **not from `main`**: `main` lacks the PR #1 fixes
+  plus this docs pack (stacked heads through PR #3; after the stack merges,
+  equivalently from merged `main`, whose tree is identical) — **not from
+  pre-merge `main`**, which lacks the PR #1 fixes
   (`tokenguard/agent.py`, `tokenguard/cli.py`, `tests/test_agent_contracts.py`).
-  Copying from `main` would re-ship the broken approval gate.
+  Copying from pre-merge `main` (or from the PR #2 head alone, which lacks
+  the PR #3 fixes) would re-ship defects.
 - Sync **to** `apps/tokenguard-minion/` in the community-projects fork branch
   feeding PR #216 (`hackathon-5-tokenguard-minion`). The destination currently
   contains only the 3 submitted docs files; nothing upstream needs deleting.
