@@ -19,6 +19,9 @@ from pathlib import Path
 
 from openminion import AgentOutputValidationError, ProviderError, TurnTimeoutError
 
+# Not re-exported at the openminion top level in 0.1.21; pinned by README.
+from openminion.base.config.manager import ConfigManagerError
+
 from .agent import run_check
 from .tools import CHAINS
 
@@ -67,6 +70,15 @@ def main() -> int:
     except TurnTimeoutError as exc:
         print(f"turn timed out: {exc}", file=sys.stderr)
         return 3
+    except ConfigManagerError as exc:
+        print(
+            f"no OpenMinion agent configured: {exc}\n"
+            "Create one first (see scripts/setup.sh hints): "
+            ".venv/bin/openminion setup --name tokenguard --provider <provider>, "
+            "export the provider key, then re-run.",
+            file=sys.stderr,
+        )
+        return 1
 
     report = outcome["report"]
     (run_dir / "report.json").write_text(report.model_dump_json(indent=2))
