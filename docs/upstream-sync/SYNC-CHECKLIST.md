@@ -86,7 +86,7 @@ Post-copy checks (in the destination folder):
 grep -n "16/16" README.md docs/BUILDING_BLOCKS_TESTED.md   # must hit
 grep -n "deterministic harvester" README.md                # step 2 corrected
 grep -rn "12/12" . --exclude-dir=.venv                     # must NOT hit
-find . -name "SYNC-CHECKLIST.md" -o -name "*.mp4" -o -name ".venv" -o -name "state" -o -name "out" -o -name ".env"  # must be empty
+find . -name "SYNC-CHECKLIST.md" -o -name "*.mp4" -o -name ".venv" -o -name "state" -o -name "out" -o -name ".env" -o -name "*.log" -o -name "agents.json"  # must be empty
 scripts/setup.sh && .venv/bin/python -m unittest discover -s tests -v   # expect: Ran 16 tests, OK
 ```
 
@@ -97,8 +97,13 @@ scripts/setup.sh && .venv/bin/python -m unittest discover -s tests -v   # expect
    extraction of the formatter reply, then `_harvest_report` over either raw
    reply (`tokenguard/agent.py:200-294`, invoked `agent.py:558-570`, diagnostic
    path `harvest`). CAKE/WBNB example artifacts are `harvest` runs — unexplained
-   by the submitted text. Pack README step 2 now lists all five paths in code order.
-   (Source tree on this branch: 26 tracked files; 20 are copied below.)
+   by the submitted text. Pack README step 2 now lists all four recovery
+   paths in code order (the direct success path is the `output_type`
+   baseline, not a recovery path).
+   (Docs-branch tree: 30 tracked files = 26 on the PR #1 branch + the 4
+   pack files; the disposition above accounts for all 30 — 20 copied,
+   6 not copied verbatim, 3 pack files copied to destination paths, and
+   this checklist itself excluded.)
 2. **HIGH — approval-gate claim was not true as submitted.** Submitted
    `WHAT_WE_LEARNED.md` credited "`approval_callback` + `forced_tools` … (a real
    gate, not decoration)". Pre-PR#1, the 3-parameter callback raised `TypeError`
