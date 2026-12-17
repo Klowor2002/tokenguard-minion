@@ -7,7 +7,8 @@ Give it a chain and a token contract address; it cross-examines three free
 public data sources, applies an explicit scoring rubric, and produces a
 structured verdict — `SAFE` / `CAUTION` / `DANGER` with a 0–100 risk
 score — plus a plain-language Markdown brief that is only written to disk
-after passing an approval gate.
+after an approval decision (the brief-writer/publisher gate; `report.json`,
+`diagnostics.json`, and the `state/` verdict memory are still written).
 
 ```
 $ python -m tokenguard.cli bsc 0x55d398326f99059fF775485246999027B3197955 --auto-approve yes
@@ -71,10 +72,13 @@ Per run, under `out/<chain>-<address>-<timestamp>/`:
 | `diagnostics.json` | Per-stage run ids, session ids, token stats, wall time, and which recovery path produced the report |
 | `brief-*.md` | The Markdown brief — only if the write was approved |
 
-Exit codes: `0` ok · `1` provider failure · `2` unrecoverable model output ·
-`3` turn timeout.
+Exit codes: `0` ok · `1` provider failure (including missing agent
+configuration, reported with setup hints) · `2` unrecoverable model output ·
+`3` turn timeout. (Argparse usage errors also exit `2`; an unknown chain
+exits `1`.)
 
-Offline tests (API parsers + the report-recovery logic, no network):
+Offline tests (API parsers + report recovery + the SDK approval/CLI contract,
+16 tests total, no network):
 
 ```bash
 .venv/bin/python -m unittest discover -s tests -v
@@ -89,7 +93,7 @@ Four OpenMinion stages, one workflow (`tokenguard/agent.py`):
 | **Assessor** | `Agent` + 4× `@tool(min_scope="READ_ONLY", idempotent=True)` + `output_type` | Calls GoPlus (contract security flags), honeypot.is (buy/sell simulation), DexScreener (liquidity/volume/price) and a local verdict-memory tool; applies the scoring rubric; returns a pydantic-validated `TokenSafetyReport` |
 | **Recovery** | `AgentOutputValidationError.raw_text`, typed errors | If the reply fails validation (prose-wrapped, truncated, or schema-drifted JSON — all observed live on relay-served models), the raw reply is kept forensically, a normalizing local extraction runs, a tool-less **formatter** `Agent` converts flattened facts into the schema, and a deterministic **harvester** rebuilds the report from whatever verdict the model left behind (JSON or prose). `ProviderError` / `TurnTimeoutError` are retried with backoff |
 | **Brief-writer** | `subagent()` delegation | Turns the structured report into a ≤450-word Markdown brief. Output is sanity-checked — a tool-less subagent can return a runtime block notice as "successful" text — with one retry and a deterministic local renderer as fallback |
-| **Publisher** | `@tool(dangerous=True)` + `forced_tools` + `approval_callback` | Saves the brief to disk. The callback is the only path to a write: it denies any tool other than `save_brief` and sanitizes the filename. The write's *side effect* is verified afterwards — `forced_tools` proved advisory on one provider (a run completed with 0 tool calls) — and a pre-approved (`--auto-approve yes`) write is then performed locally and recorded |
+| **Publisher** | `@tool(dangerous=True)` + `forced_tools` + `approval_callback` | Saves the brief to disk. The callback gates the `save_brief` tool call: it denies any tool other than `save_brief` and sanitizes the filename. The write's *side effect* is verified afterwards — `forced_tools` proved advisory on one provider (a run completed with 0 tool calls, so the callback was never invoked) — and only then, when the operator pre-approved (`--auto-approve yes`), a local write is performed and recorded; in ask/no modes no brief is written without an approval decision |
 
 Two design details that mattered:
 
@@ -133,7 +137,7 @@ is not theoretical. Full artifacts are in [`examples/`](examples/) and
 - Provider presets (Gemini, Groq) and a custom OpenAI-compatible endpoint
   configured through `agents.json`
 - `openminion doctor` for environment verification
-- Offline unit tests for the three API parsers and the recovery logic
+- Offline unit tests for the three API parsers, the recovery logic, and the SDK approval/CLI contract (16 total)
 
 ## What We Learned
 

@@ -8,7 +8,7 @@ together the three runs exercise three different paths:
 
 | Files | Token | Verdict | Assessor path | Brief path |
 |---|---|---|---|---|
-| `usdt-bsc-*` | USDT on BSC | SAFE 5/100 | `formatter` | subagent (see note) |
+| `usdt-bsc-*` | USDT on BSC | SAFE 5/100 | `formatter` | not recorded in diagnostics (brief not shipped — see note) |
 | `cake-bsc-*` | CAKE on BSC | SAFE 20/100 | `harvest` | `local-fallback` |
 | `wbnb-bsc-*` | WBNB on BSC | SAFE 3/100 | `harvest` | `subagent` |
 
