@@ -1,14 +1,16 @@
 # Examples — real artifacts from live runs (2026-11-15)
 
-Every file here was produced by an actual end-to-end run of the shipped
-code against live data (GoPlus / honeypot.is / DexScreener) with a
-relay-served Gemini Flash model. The `path` fields in each
-`*-diagnostics.json` record which recovery path produced the report —
-together the three runs exercise three different paths:
+Every file here was produced by an actual end-to-end run against live
+data (GoPlus / honeypot.is / DexScreener) with a relay-served Gemini
+Flash model. The `path` fields in each `*-diagnostics.json` record
+which recovery path produced the report where recorded: the assessor
+paths are `formatter` (USDT) and `harvest` (CAKE, WBNB) — two distinct
+paths across the three runs. (The USDT diagnostics predate the
+brief-path field; see the note below.)
 
 | Files | Token | Verdict | Assessor path | Brief path |
 |---|---|---|---|---|
-| `usdt-bsc-*` | USDT on BSC | SAFE 5/100 | `formatter` | subagent (see note) |
+| `usdt-bsc-*` | USDT on BSC | SAFE 5/100 | `formatter` | not recorded in diagnostics (brief not shipped — see note) |
 | `cake-bsc-*` | CAKE on BSC | SAFE 20/100 | `harvest` | `local-fallback` |
 | `wbnb-bsc-*` | WBNB on BSC | SAFE 3/100 | `harvest` | `subagent` |
 

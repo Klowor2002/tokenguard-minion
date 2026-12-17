@@ -13,8 +13,11 @@
   Copying from pre-merge `main` (or from the PR #2 head alone, which lacks
   the PR #3 fixes) would re-ship defects.
 - Sync **to** `apps/tokenguard-minion/` in the community-projects fork branch
-  feeding PR #216 (`hackathon-5-tokenguard-minion`). The destination currently
-  contains only the 3 submitted docs files; nothing upstream needs deleting.
+  feeding PR #216 (`hackathon-5-tokenguard-minion`). At the time of writing
+  (2026-12-16) the destination contained only the 3 submitted docs files;
+  nothing upstream needed deleting. **Sync completed 2026-12-17 — see the
+  addendum at the end of this file; the destination now holds the full
+  23-file pack.**
 - Do **not** rsync the source root over the destination (that would overwrite
   the pack README with the source README and import demo binaries). Use the
   per-file lists below.
@@ -181,3 +184,22 @@ runs and `openminion doctor` green state — the pack words these as
 live-tested 2026-11-15 with the matrix in `SDK_FEEDBACK.md`, and `doctor`
 invocation is code-verified in `scripts/setup.sh:20`. Repo has no CI workflows;
 PR #1 reports "no checks" (`gh pr checks 1`).
+
+## Addendum — parity audit 2026-12-17 (deep re-check, same day)
+
+- Parent copy completed upstream via API: PR #216 head
+  `3506610ea64c36c554ecc0922f67037ef60f0b5b` (updated 2026-12-17T04:32:59Z).
+  Read-only trees comparison (main `8d41b26`) = **23/23 blob SHA + mode
+  identical**; destination now holds the full 23-file pack, not 3 files.
+- Clean-copy check of the upstream pack: `scripts/setup.sh` exit 0 (hint
+  path, no agent configured), offline suite Ran 16 / OK, and
+  `scripts/run_example.sh` without `agents.json` exits 1 cleanly
+  (0 tracebacks). Empirical exits: unknown chain = 1, argparse = 2.
+- Line refs in the verification log above are for the PR #1 branch as of
+  2026-12-16; merged main (PRs #4–#5) shifted `agent.py` by +2
+  (`@tool(dangerous=True)` now :400, `decide` :434). Grep, don't trust
+  those line numbers against current main.
+- Own-repo PR #6 (docs scope fixes) was open at audit time. **After it
+  merges, the only upstream copy needed is `examples/README.md`** (the
+  USDT brief-path cell + assessor-paths sentence). Root `README.md` and
+  this checklist are never copied upstream.
