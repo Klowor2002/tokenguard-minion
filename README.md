@@ -115,13 +115,15 @@ holders < 100 +10; verdict bands ≤24 SAFE, 25–59 CAUTION, ≥60 DANGER.
 | Token | Chain | Verdict | Recovery path | Notes |
 |---|---|---|---|---|
 | USDT `0x55d3…7955` | BSC | **SAFE** 5/100 | formatter | First check: 0% taxes, open source, ~$39M liquidity, on peg |
-| USDT `0x55d3…7955` | BSC | **SAFE** 10/100 | harvest | Re-check: assessor cited the stored prior verdict ("consistent with prior TokenGuard check") |
+| USDT `0x55d3…7955` | BSC | **SAFE** 10/100 | formatter | Re-check: assessor cited the stored prior verdict ("consistent with prior TokenGuard check") — per `demo/TRANSCRIPT.md` Run 2 |
 | CAKE `0x0E09…1cE82` | BSC | **SAFE** 20/100 | harvest (+ local brief) | Mintable under PancakeSwap governance, 1.9M holders, pair since 2023 |
 | WBNB `0xbb4C…095c` | BSC | **SAFE** 3/100 | harvest | Canonical wrapped-native contract, 8.9M holders, $35M liquidity |
 
 Every path in the table fired live at least once — the recovery pipeline
-is not theoretical. Full artifacts are in [`examples/`](examples/) and
-[`demo/TRANSCRIPT.md`](demo/TRANSCRIPT.md).
+is not theoretical. Shipped report/diagnostics artifacts (USDT 5/100,
+CAKE, WBNB) are in [`examples/`](examples/); the USDT re-check row above
+is documented in [`demo/TRANSCRIPT.md`](demo/TRANSCRIPT.md) Run 2 (no
+JSON artifacts shipped for that re-check).
 
 ## Building Blocks Tested
 
