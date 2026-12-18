@@ -30,7 +30,7 @@ reads public data.
 
 ## Demo
 
-**Video (1:44):** https://youtu.be/HGKtrWelHlE — a full live run checking
+**Video (1:44):** https://raw.githubusercontent.com/Klowor2002/tokenguard-minion/main/demo/demo.mp4 — a full live run checking
 USDT on BSC, ending in the `SAFE (risk 5/100)` verdict with the brief
 written through the approval gate. The recording also ships in this repo
 as [`demo/demo.mp4`](demo/demo.mp4) (asciinema source:
