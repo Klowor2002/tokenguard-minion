@@ -188,6 +188,23 @@ class TestReportRecovery(unittest.TestCase):
         self.assertEqual(report.risk_score, 10)
         self.assertTrue(report.red_flags and "Binance-Peg" in report.red_flags[0])
 
+    def test_harvest_unsafe_never_becomes_safe_and_no_invented_sources(self):
+        # Regression for the recorded-assessment defect (openminion#1336,
+        # entry 283): "UNSAFE" contains "SAFE", and recovery must not
+        # claim sources that were not in the recovered object.
+        from tokenguard.agent import _harvest_report, _map_verdict
+
+        self.assertEqual(_map_verdict("UNSAFE"), "DANGER")
+        self.assertEqual(_map_verdict("not safe"), "DANGER")
+        report = _harvest_report(
+            'openminion: {"verdict": "UNSAFE", "summary": "bad"}',
+            56,
+            "0x0000000000000000000000000000000000000001",
+        )
+        self.assertIsNotNone(report)
+        self.assertEqual(report.verdict, "DANGER")
+        self.assertEqual(report.sources_used, [])
+
     def test_prose_without_json_returns_none(self):
         from tokenguard.agent import _extract_report
 

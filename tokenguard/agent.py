@@ -44,6 +44,10 @@ from . import tools as tg_tools
 def _map_verdict(value: Any) -> str | None:
     """Map a free-form verdict value onto SAFE / CAUTION / DANGER."""
     s = str(value or "").upper()
+    # Negations first: "UNSAFE" contains "SAFE" as a substring and must
+    # never canonicalize to SAFE (recorded-assessment defect, 2026-12-26).
+    if any(w in s for w in ("UNSAFE", "NOT SAFE", "NO SAFE")):
+        return "DANGER"
     if any(w in s for w in ("DANGER", "HIGH", "SCAM", "HONEYPOT")):
         return "DANGER"
     if any(w in s for w in ("CAUTION", "MEDIUM", "MODERATE")):
@@ -258,7 +262,11 @@ def _harvest_report(raw: str, chain_id: int, contract_address: str) -> TokenSafe
             positives=[str(x) for x in value.get("positives") or []] if isinstance(value.get("positives"), list) else [],
             key_facts=facts,
             summary=summary,
-            sources_used=["goplus", "honeypot.is", "dexscreener"],
+            # Never invent source inputs: only carry sources the model
+            # actually stated in the recovered object.
+            sources_used=[str(x) for x in value.get("sources_used", [])]
+            if isinstance(value.get("sources_used"), list)
+            else [],
         )
     # Prose fallback: the first line that pairs the word "verdict" with a
     # verdict word decides (a later line like "Verdict: DANGER conditions
@@ -291,7 +299,7 @@ def _harvest_report(raw: str, chain_id: int, contract_address: str) -> TokenSafe
             risk_score=score,
             red_flags=flags,
             summary=text.strip()[:800],
-            sources_used=["goplus", "honeypot.is", "dexscreener"],
+            sources_used=[],
         )
     return None
 
